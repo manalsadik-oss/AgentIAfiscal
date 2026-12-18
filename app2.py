@@ -82,7 +82,6 @@ def get_embedding_and_collection():
         )
     return _ef, _db
 
-
 def ensure_document_index():
     _, collection = get_embedding_and_collection()
     if collection.count() == 0:

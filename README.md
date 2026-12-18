@@ -8,7 +8,6 @@ sdk_version: "6.33.1"
 app_file: app.py
 pinned: false
 ---
-
 # Assistant fiscal AgentIA
 
 Recherchez et analysez des documents fiscaux avec des références aux fichiers et aux pages.
