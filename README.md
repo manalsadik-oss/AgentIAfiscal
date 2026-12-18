@@ -1,3 +1,16 @@
+---
+title: AgentIA Fiscal
+emoji: "⚖️"
+colorFrom: blue
+colorTo: indigo
+sdk: gradio
+sdk_version: "6.33.1"
+python_version: "3.12.12"
+app_file: app.py
+startup_duration_timeout: "1h"
+pinned: false
+---
+
 # Assistant fiscal AgentIA
 
 Recherchez et analysez des documents fiscaux avec des références aux fichiers et aux pages.
@@ -59,6 +72,26 @@ Les citations des comparaisons et brouillons renvoient également aux passages i
 L'historique est enregistré localement dans `db/conversations.sqlite3`.
 
 L'assistant en ligne de commande est disponible avec `python agent.py`.
+
+## Hébergement recommandé sans frais : Hugging Face ZeroGPU
+
+Ce dépôt est configuré pour lancer l'application Gradio sur Hugging Face Spaces. Les comptes
+personnels gratuits peuvent héberger jusqu'à deux Spaces ZeroGPU s'ils sont vérifiés et ont
+plus de 30 jours. Lors de la création, choisissez **Gradio** et le matériel **ZeroGPU** — pas
+**CPU Basic**, qui peut demander un abonnement Pro. L'application utilise les calculs CPU et ne
+consomme pas le quota GPU ZeroGPU.
+
+1. Créez un Space depuis [Hugging Face Spaces](https://huggingface.co/new-space) avec ces options.
+2. Poussez les fichiers de ce dépôt vers le dépôt Git du Space.
+3. Dans **Settings > Variables and secrets**, configurez `GEMINI_API_KEY` si vous souhaitez le
+   mode conversation IA.
+4. Partagez l'URL `*.hf.space` du Space avec votre professeure.
+
+Le Space peut être mis en veille après une période d'inactivité puis redémarre quand on le visite;
+le premier démarrage peut être long car le modèle et l'index des PDF sont préparés. Le stockage
+gratuit n'est pas persistant : les discussions et PDF ajoutés depuis l'interface peuvent être
+perdus après un redémarrage. Pour une disponibilité permanente sans mise en veille, il faut un
+hébergement payant.
 
 ## Hébergement gratuit avec réveil à la demande
 
