@@ -38,13 +38,11 @@ page concernée; elles indiquent aussi les lignes du texte extrait pour retrouve
 Ces lignes sont calculées à partir du texte extrait, car les PDF n'ont pas de numérotation de
 lignes universelle.
 
-Les modes de réponse utilisent les gabarits intégrés dans `analysis.py` et uniquement les
-passages retrouvés dans la base documentaire. « Points essentiels » résume les éléments
-principaux; « Tout expliquer » organise les règles, définitions, taux, dates, références,
-conditions et exceptions en une explication sourcée; « Analyser ma situation » rapproche les
-faits décrits des conditions citées et signale les informations manquantes; « Extraits
-uniquement » affiche les passages sans explication. Aucune clé API ni connexion à un modèle de
-génération externe n'est requise.
+Les modes intégrés utilisent les gabarits de `analysis.py` et uniquement les passages retrouvés
+dans les documents. « Points essentiels » résume les éléments principaux; « Tout expliquer »
+organise les règles, définitions, taux, dates, références, conditions et exceptions; « Analyser
+ma situation » rapproche les faits décrits des conditions citées; « Extraits uniquement » affiche
+les passages sans explication. Le mode conversation IA nécessite une clé Gemini ou Anthropic.
 
 L'analyse d'une situation ne décide pas de l'éligibilité et ne remplace pas un avis professionnel.
 L'application ne vérifie pas si une disposition est à jour : vérifiez les citations et la
@@ -55,6 +53,32 @@ Les citations des comparaisons et brouillons renvoient également aux passages i
 L'historique est enregistré localement dans `db/conversations.sqlite3`.
 
 L'assistant en ligne de commande est disponible avec `python agent.py`.
+
+## Déployer sur Streamlit Community Cloud
+
+L'interface Streamlit est dans `streamlit_app.py`; l'interface Gradio `app.py` reste disponible.
+
+1. Poussez ce dépôt sur GitHub.
+2. Sur [Streamlit Community Cloud](https://share.streamlit.io/), choisissez **Create app**,
+   sélectionnez ce dépôt et indiquez `streamlit_app.py` comme fichier principal.
+3. Dans les paramètres avancés de l'application, ajoutez les secrets, par exemple :
+
+   ```toml
+   GEMINI_API_KEY = "votre-clé"
+   GEMINI_MODEL = "gemini-3.5-flash"
+   ```
+
+4. Déployez l'application; Community Cloud installe les paquets de `requirements.txt`.
+
+N'ajoutez jamais les secrets à GitHub. Une application liée à un dépôt public est publique par
+défaut : réglez **App settings > Sharing** sur privé avant d'y importer des documents sensibles.
+Les PDF importés et l'index sont partagés entre les visiteurs autorisés de la même application.
+Les conversations Streamlit sont isolées par session de navigateur; elles ne sont pas garanties
+de survivre à sa fermeture ou au redémarrage du service. L'index et les PDF du dépôt sont recréés
+au démarrage si nécessaire.
+
+Community Cloud peut mettre en veille une application inactive : elle se réveille lors d'une
+visite, mais cela ne garantit pas une disponibilité continue 24/7.
 
 ## Hébergement gratuit avec réveil à la demande
 

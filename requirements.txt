@@ -5,3 +5,4 @@ gradio
 python-dotenv
 google-genai
 anthropic
+streamlit
