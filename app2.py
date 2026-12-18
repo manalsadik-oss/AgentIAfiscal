@@ -1259,7 +1259,11 @@ def run():
     app.launch(
         server_name="0.0.0.0",
         server_port=int(os.getenv("PORT", "7860")),
-        inbrowser=os.getenv("SPACE_ID") is None and os.getenv("RENDER") is None,
+        inbrowser=(
+            os.getenv("SPACE_ID") is None
+            and os.getenv("RENDER") is None
+            and os.getenv("CODESPACES") is None
+        ),
         allowed_paths=[os.path.abspath("fisca")],
         css=CUSTOM_CSS,
         theme=gr.themes.Soft(primary_hue="blue", neutral_hue="stone"),

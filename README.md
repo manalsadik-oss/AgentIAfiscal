@@ -19,6 +19,12 @@ projet.
 Ouvrez `http://localhost:7860`. Relancez `python ingest.py` après avoir ajouté ou remplacé des
 PDF dans `fisca/`. Vous pouvez aussi ajouter des fichiers PDF depuis l'interface.
 
+Dans VS Code, la tâche **Start AgentIA locally** lance l'application à l'ouverture du workspace
+et évite de démarrer une seconde copie si le port 7860 répond déjà. Autorisez les tâches
+automatiques de dossier dans VS Code si demandé. Dans un Codespace, ouvrez le port 7860 dans
+l'onglet **Ports** pour obtenir son URL transférée. L'application n'est disponible que lorsque
+le workspace est actif; un Codespace peut s'arrêter automatiquement.
+
 ## Utiliser l'interface
 
 - Posez des questions et faites des suivis dans une discussion; vous pourrez la reprendre plus tard.
@@ -53,32 +59,6 @@ Les citations des comparaisons et brouillons renvoient également aux passages i
 L'historique est enregistré localement dans `db/conversations.sqlite3`.
 
 L'assistant en ligne de commande est disponible avec `python agent.py`.
-
-## Déployer sur Streamlit Community Cloud
-
-L'interface Streamlit est dans `streamlit_app.py`; l'interface Gradio `app.py` reste disponible.
-
-1. Poussez ce dépôt sur GitHub.
-2. Sur [Streamlit Community Cloud](https://share.streamlit.io/), choisissez **Create app**,
-   sélectionnez ce dépôt et indiquez `streamlit_app.py` comme fichier principal.
-3. Dans les paramètres avancés de l'application, ajoutez les secrets, par exemple :
-
-   ```toml
-   GEMINI_API_KEY = "votre-clé"
-   GEMINI_MODEL = "gemini-3.5-flash"
-   ```
-
-4. Déployez l'application; Community Cloud installe les paquets de `requirements.txt`.
-
-N'ajoutez jamais les secrets à GitHub. Une application liée à un dépôt public est publique par
-défaut : réglez **App settings > Sharing** sur privé avant d'y importer des documents sensibles.
-Les PDF importés et l'index sont partagés entre les visiteurs autorisés de la même application.
-Les conversations Streamlit sont isolées par session de navigateur; elles ne sont pas garanties
-de survivre à sa fermeture ou au redémarrage du service. L'index et les PDF du dépôt sont recréés
-au démarrage si nécessaire.
-
-Community Cloud peut mettre en veille une application inactive : elle se réveille lors d'une
-visite, mais cela ne garantit pas une disponibilité continue 24/7.
 
 ## Hébergement gratuit avec réveil à la demande
 
