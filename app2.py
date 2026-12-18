@@ -83,8 +83,13 @@ def get_embedding_and_collection():
     return _ef, _db
 
 def ensure_document_index():
-    _, collection = get_embedding_and_collection()
-    if collection.count() == 0:
+    db_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "db"))
+    client = chromadb.PersistentClient(path=db_path)
+    try:
+        collection = client.get_collection("fisca")
+    except chromadb.errors.NotFoundError:
+        collection = None
+    if collection is None or collection.count() == 0:
         subprocess.run(
             [sys.executable, "ingest.py"],
             cwd=os.path.dirname(os.path.abspath(__file__)),
@@ -1254,7 +1259,7 @@ def run():
     app.launch(
         server_name="0.0.0.0",
         server_port=int(os.getenv("PORT", "7860")),
-        inbrowser=os.getenv("SPACE_ID") is None,
+        inbrowser=os.getenv("SPACE_ID") is None and os.getenv("RENDER") is None,
         allowed_paths=[os.path.abspath("fisca")],
         css=CUSTOM_CSS,
         theme=gr.themes.Soft(primary_hue="blue", neutral_hue="stone"),

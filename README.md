@@ -1,18 +1,8 @@
----
-title: AgentIA
-emoji: "\u2696\uFE0F"
-colorFrom: blue
-colorTo: indigo
-sdk: gradio
-sdk_version: "6.33.1"
-app_file: app.py
-pinned: false
----
 # Assistant fiscal AgentIA
 
 Recherchez et analysez des documents fiscaux avec des références aux fichiers et aux pages.
-Les réponses sont construites localement à partir des passages retrouvés dans la base
-documentaire, sans API ni modèle de génération externe.
+La recherche documentaire s'appuie sur les passages indexés. Le mode conversation IA nécessite
+une clé de fournisseur; les modes à gabarits intégrés fonctionnent sans clé API.
 
 ## Lancer l'application
 
@@ -66,13 +56,19 @@ L'historique est enregistré localement dans `db/conversations.sqlite3`.
 
 L'assistant en ligne de commande est disponible avec `python agent.py`.
 
-## Déployer sur Hugging Face
+## Hébergement gratuit avec réveil à la demande
 
-1. Créez un Hugging Face Space avec le SDK **Gradio**.
-2. Poussez ce dépôt dans le Space ou activez la synchronisation GitHub depuis les paramètres du Space.
-3. Dans **Settings > Variables and secrets**, ajoutez `GEMINI_API_KEY` avec votre clé Gemini.
-4. Redémarrez le Space. L'index documentaire est créé automatiquement au premier démarrage.
+Le fichier `render.yaml` permet de créer un service Render gratuit depuis ce dépôt :
 
-Le modèle et la base vectorielle sont recalculés au redémarrage si ils ne sont pas présents sur le
-stockage du Space. Les historiques restent locaux au service Hugging Face et peuvent être
-conservés tant que le Space existe.
+1. Connectez-vous à Render et ouvrez [New Blueprint](https://dashboard.render.com/blueprint/new).
+2. Connectez le dépôt GitHub `manalsadik-oss/AgentIAfiscal` et déployez le Blueprint.
+3. Saisissez `GEMINI_API_KEY` dans Render lorsque demandé. Ne mettez jamais la clé dans le dépôt.
+4. Render fournit une URL publique `*.onrender.com`; le service démarre automatiquement lors
+   d'une visite et les mises à jour du dépôt sont déployées automatiquement.
+
+Limites importantes du plan gratuit : le service s'endort après 15 minutes sans visite et le
+réveil peut prendre environ une minute. Son système de fichiers est temporaire, donc les
+conversations, PDF importés et index créés sur le serveur peuvent disparaître au redémarrage.
+Le plan gratuit fournit 512 Mo de mémoire; le modèle multilingue actuel peut dépasser cette
+limite et empêcher le service de démarrer. Cette option ne garantit donc pas que toutes les
+fonctions tourneront sur le plan gratuit.
