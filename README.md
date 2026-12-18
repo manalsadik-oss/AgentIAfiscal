@@ -1,16 +1,3 @@
----
-title: AgentIA Fiscal
-emoji: "⚖️"
-colorFrom: blue
-colorTo: indigo
-sdk: gradio
-sdk_version: "6.33.1"
-python_version: "3.12.12"
-app_file: app.py
-startup_duration_timeout: "1h"
-pinned: false
----
-
 # Assistant fiscal AgentIA
 
 Recherchez et analysez des documents fiscaux avec des références aux fichiers et aux pages.
@@ -37,6 +24,11 @@ et évite de démarrer une seconde copie si le port 7860 répond déjà. Autoris
 automatiques de dossier dans VS Code si demandé. Dans un Codespace, ouvrez le port 7860 dans
 l'onglet **Ports** pour obtenir son URL transférée. L'application n'est disponible que lorsque
 le workspace est actif; un Codespace peut s'arrêter automatiquement.
+
+Il n'y a pas de délai maximal de démarrage configuré pour l'application locale. Le délai
+d'inactivité d'un Codespace se règle dans **GitHub Settings > Codespaces** (jusqu'à 4 heures),
+mais un Codespace ne peut pas rester actif plus de 12 heures d'affilée. En local, l'application
+continue de fonctionner tant que l'ordinateur et le processus restent allumés.
 
 ## Utiliser l'interface
 
@@ -72,40 +64,3 @@ Les citations des comparaisons et brouillons renvoient également aux passages i
 L'historique est enregistré localement dans `db/conversations.sqlite3`.
 
 L'assistant en ligne de commande est disponible avec `python agent.py`.
-
-## Hébergement recommandé sans frais : Hugging Face ZeroGPU
-
-Ce dépôt est configuré pour lancer l'application Gradio sur Hugging Face Spaces. Les comptes
-personnels gratuits peuvent héberger jusqu'à deux Spaces ZeroGPU s'ils sont vérifiés et ont
-plus de 30 jours. Lors de la création, choisissez **Gradio** et le matériel **ZeroGPU** — pas
-**CPU Basic**, qui peut demander un abonnement Pro. L'application utilise les calculs CPU et ne
-consomme pas le quota GPU ZeroGPU.
-
-1. Créez un Space depuis [Hugging Face Spaces](https://huggingface.co/new-space) avec ces options.
-2. Poussez les fichiers de ce dépôt vers le dépôt Git du Space.
-3. Dans **Settings > Variables and secrets**, configurez `GEMINI_API_KEY` si vous souhaitez le
-   mode conversation IA.
-4. Partagez l'URL `*.hf.space` du Space avec votre professeure.
-
-Le Space peut être mis en veille après une période d'inactivité puis redémarre quand on le visite;
-le premier démarrage peut être long car le modèle et l'index des PDF sont préparés. Le stockage
-gratuit n'est pas persistant : les discussions et PDF ajoutés depuis l'interface peuvent être
-perdus après un redémarrage. Pour une disponibilité permanente sans mise en veille, il faut un
-hébergement payant.
-
-## Hébergement gratuit avec réveil à la demande
-
-Le fichier `render.yaml` permet de créer un service Render gratuit depuis ce dépôt :
-
-1. Connectez-vous à Render et ouvrez [New Blueprint](https://dashboard.render.com/blueprint/new).
-2. Connectez le dépôt GitHub `manalsadik-oss/AgentIAfiscal` et déployez le Blueprint.
-3. Saisissez `GEMINI_API_KEY` dans Render lorsque demandé. Ne mettez jamais la clé dans le dépôt.
-4. Render fournit une URL publique `*.onrender.com`; le service démarre automatiquement lors
-   d'une visite et les mises à jour du dépôt sont déployées automatiquement.
-
-Limites importantes du plan gratuit : le service s'endort après 15 minutes sans visite et le
-réveil peut prendre environ une minute. Son système de fichiers est temporaire, donc les
-conversations, PDF importés et index créés sur le serveur peuvent disparaître au redémarrage.
-Le plan gratuit fournit 512 Mo de mémoire; le modèle multilingue actuel peut dépasser cette
-limite et empêcher le service de démarrer. Cette option ne garantit donc pas que toutes les
-fonctions tourneront sur le plan gratuit.
