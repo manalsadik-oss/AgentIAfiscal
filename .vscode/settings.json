@@ -1,3 +1,12 @@
 {
-    "python.terminal.useEnvFile": true
+    "python.terminal.useEnvFile": true,
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "remote.autoForwardPorts": true,
+    "remote.portsAttributes": {
+        "7860": {
+            "label": "AgentIA",
+            "onAutoForward": "openBrowser",
+            "visibility": "public"
+        }
+    }
 }

@@ -7,7 +7,11 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 
 
-DEFAULT_PATH = os.path.join("db", "conversations.sqlite3")
+DEFAULT_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "db",
+    "conversations.sqlite3",
+)
 
 
 def _connect(path):

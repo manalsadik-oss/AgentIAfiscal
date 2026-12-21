@@ -6,6 +6,10 @@ from pypdf import PdfReader
 
 
 CITATION_PATTERN = re.compile(r"\(([^()\n]+),\s*p\.\s*(\d+)\)", re.IGNORECASE)
+DEFAULT_LIBRARY_DIR = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "fisca",
+)
 
 
 def line_range(page_text, passage):
@@ -40,7 +44,7 @@ def line_range(page_text, passage):
     return line_numbers[start], line_numbers[end]
 
 
-def linkify_citations(answer, hits, library_dir="fisca"):
+def linkify_citations(answer, hits, library_dir=DEFAULT_LIBRARY_DIR):
     hit_text = {}
     for hit in hits:
         text, source, page = hit[:3]

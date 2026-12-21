@@ -1,6 +1,9 @@
 import glob
 import os
 import re
+
+import python314_compat
+
 import chromadb
 from chromadb.utils import embedding_functions
 from pypdf import PdfReader

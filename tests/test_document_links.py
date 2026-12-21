@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from document_links import line_range, linkify_citations
+from document_links import DEFAULT_LIBRARY_DIR, line_range, linkify_citations
 
 
 class FakePage:
@@ -16,6 +16,9 @@ class FakeReader:
 
 
 class DocumentLinkTests(unittest.TestCase):
+    def test_default_library_path_is_absolute(self):
+        self.assertTrue(os.path.isabs(DEFAULT_LIBRARY_DIR))
+
     def test_maps_passage_to_extracted_page_lines(self):
         page_text = (
             "Titre de page\n"

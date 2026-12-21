@@ -127,7 +127,7 @@ def analyze_documents(
         "\n### Ce que disent les documents"
         if french else "\n### What the documents say"
     )
-    for text, source, page, _ in hits[:4]:
+    for text, source, page, _ in hits[:8]:
         excerpt = re.sub(r"\s+", " ", DOCUMENT_PREFIX.sub("", text)).strip()
         if len(excerpt) > 700:
             excerpt = excerpt[:697].rsplit(" ", 1)[0] + "..."
@@ -316,6 +316,36 @@ def _excerpt(text, limit):
 
 def _plain_language_explanation(hits, french):
     paragraphs = []
+    direct_facts = []
+    direct_pattern = re.compile(
+        rf"(?:{VALUE_PATTERN.pattern})|(?:{DATE_PATTERN.pattern})|"
+        rf"(?:{ARTICLE_PATTERN.pattern})|(?:{CONDITION_PATTERN.pattern})",
+        re.IGNORECASE,
+    )
+    for text, source, page, _ in hits:
+        for sentence in _sentences(text):
+            if not direct_pattern.search(sentence):
+                continue
+            fact = f"- {sentence} {_citation(source, page)}"
+            normalized = _normalize(fact)
+            if normalized not in {_normalize(existing) for existing in direct_facts}:
+                direct_facts.append(fact)
+            if len(direct_facts) >= 5:
+                break
+        if len(direct_facts) >= 5:
+            break
+
+    if direct_facts:
+        paragraphs.append(
+            (
+                "Les éléments suivants répondent directement aux informations trouvées "
+                "dans les passages les plus proches :\n\n"
+                if french else
+                "The following points directly answer the information found in the "
+                "closest passages:\n\n"
+            ) + "\n".join(direct_facts)
+        )
+
     all_text = " ".join(text for text, _, _, _ in hits)
     if VALUE_PATTERN.search(all_text):
         paragraphs.append(

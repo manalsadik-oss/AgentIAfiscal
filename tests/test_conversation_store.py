@@ -1,8 +1,10 @@
+import os
 import tempfile
 import unittest
 from pathlib import Path
 
 from conversation_store import (
+    DEFAULT_PATH,
     list_conversations,
     load_conversation,
     save_conversation,
@@ -10,6 +12,9 @@ from conversation_store import (
 
 
 class ConversationStoreTests(unittest.TestCase):
+    def test_default_storage_path_is_absolute(self):
+        self.assertTrue(os.path.isabs(DEFAULT_PATH))
+
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.database_path = str(Path(self.temp_dir.name) / "conversations.sqlite3")

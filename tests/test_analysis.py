@@ -4,6 +4,42 @@ from analysis import analyze_documents, analyze_situation
 
 
 class AnalysisTests(unittest.TestCase):
+    def test_plain_language_answer_starts_with_direct_cited_facts(self):
+        report = analyze_documents(
+            "Quel est le taux normal de l'impôt sur les sociétés ?",
+            [
+                (
+                    "L'article 19 prévoit un taux normal de 30% pour les sociétés.",
+                    "cgi.pdf",
+                    "213",
+                    0.1,
+                ),
+            ],
+            language="fr",
+        )
+
+        self.assertIn("répondent directement", report)
+        self.assertIn("30%", report)
+        self.assertIn("article 19", report.lower())
+        self.assertIn("(cgi.pdf, p. 213)", report)
+
+    def test_detailled_answer_keeps_all_relevant_source_excerpts(self):
+        hits = [
+            (
+                f"Le passage fiscal numéro {index} contient une condition applicable.",
+                "cgi.pdf",
+                str(index),
+                0.1,
+            )
+            for index in range(1, 9)
+        ]
+
+        report = analyze_documents("Explique les conditions.", hits, language="fr")
+
+        self.assertIn("### Explication simple", report)
+        self.assertIn("### Ce que disent les documents", report)
+        self.assertGreaterEqual(report.count("(cgi.pdf, p."), 8)
+
     def test_analysis_quotes_evidence_and_detects_key_details(self):
         hits = [
             (

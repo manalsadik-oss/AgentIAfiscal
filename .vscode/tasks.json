@@ -7,7 +7,7 @@
             "command": "bash",
             "args": [
                 "-c",
-                "if curl -fsS --max-time 2 http://127.0.0.1:7860/ -o /dev/null; then echo 'AgentIA is already running on port 7860.'; else exec python app.py; fi"
+                "if curl -fsS --max-time 2 http://127.0.0.1:7860/ -o /dev/null; then echo AgentIA_is_already_running_on_port_7860; else exec python app2.py; fi"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"

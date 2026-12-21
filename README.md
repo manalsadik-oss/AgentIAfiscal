@@ -9,7 +9,7 @@ une clé de fournisseur; les modes à gabarits intégrés fonctionnent sans clé
 ```bash
 pip install -r requirements.txt
 python ingest.py
-python app.py
+python app2.py
 ```
 
 Le dossier `.venv/` est ignoré pour éviter d'inclure un environnement volumineux dans le
@@ -18,6 +18,8 @@ projet.
 
 Ouvrez `http://localhost:7860`. Relancez `python ingest.py` après avoir ajouté ou remplacé des
 PDF dans `fisca/`. Vous pouvez aussi ajouter des fichiers PDF depuis l'interface.
+L'application et sa tâche VS Code lancent `app2.py`; les fichiers `.env`, les conversations,
+la base vectorielle et la bibliothèque PDF sont résolus depuis le dossier du projet.
 
 Dans VS Code, la tâche **Start AgentIA locally** lance l'application à l'ouverture du workspace
 et évite de démarrer une seconde copie si le port 7860 répond déjà. Autorisez les tâches
@@ -54,6 +56,10 @@ dans les documents. « Points essentiels » résume les éléments principaux; �
 organise les règles, définitions, taux, dates, références, conditions et exceptions; « Analyser
 ma situation » rapproche les faits décrits des conditions citées; « Extraits uniquement » affiche
 les passages sans explication. Le mode conversation IA nécessite une clé Gemini ou Anthropic.
+
+Pour activer l'IA, ajoutez `GEMINI_API_KEY` ou `ANTHROPIC_API_KEY` à un fichier `.env` à la
+racine du projet. Si les deux clés sont définies, Gemini est utilisé en priorité. Ne partagez
+pas ce fichier et ne placez jamais de clé dans le code ou dans un commit.
 
 L'analyse d'une situation ne décide pas de l'éligibilité et ne remplace pas un avis professionnel.
 L'application ne vérifie pas si une disposition est à jour : vérifiez les citations et la
